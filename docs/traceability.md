@@ -21,6 +21,7 @@
 | REQ-FUNC-013 | BG-006 / BR-006 | [карточка](../srs/requirements/REQ-FUNC-013.md) | HistoryRepository | SQLiteHistory | TC-F013 | Планируется |
 | REQ-FUNC-014 | BG-005 / BR-005 | [карточка](../srs/requirements/REQ-FUNC-014.md) | SettingsRepository | SQLiteSettings | TC-F014 | Планируется |
 | REQ-FUNC-015 | BG-004 / BR-004 | [карточка](../srs/requirements/REQ-FUNC-015.md) | ConfirmationDialog | SafetyGate | TC-F015 | Планируется |
+| REQ-FUNC-016 | BG-004 / BR-004 | [карточка](../srs/requirements/REQ-FUNC-016.md) | ConfidenceGate, ConfirmationDialog | RecognitionGuard | TC-F016 | Планируется |
 | REQ-NFR-001 | BG-001 | [карточка](../srs/requirements/REQ-NFR-001.md) | Performance view | Timing metrics | TC-N001 | Планируется |
 | REQ-NFR-002 | BG-003 / BR-003 | [карточка](../srs/requirements/REQ-NFR-002.md) | Privacy view | AudioBuffer | TC-N002 | Планируется |
 | REQ-NFR-003 | BG-002 | [карточка](../srs/requirements/REQ-NFR-003.md) | Reliability view | ErrorBoundary | TC-N003 | Планируется |
