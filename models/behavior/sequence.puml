@@ -1,0 +1,25 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+hide footbox
+actor Пользователь as U
+boundary "Окно" as UI
+control "SpeechService" as S
+control "Маршрутизатор" as R
+participant "Адаптер Linux" as L
+U -> UI : F8
+UI -> S : захватить и распознать
+S --> UI : «громче», уверенность неизвестна
+UI --> U : показать текущую фразу
+alt подтверждение до срока
+  U -> UI : подтвердить «громче»
+  UI -> R : определить действие
+  R --> UI : увеличить громкость
+  UI -> L : выполнить действие
+  L --> UI : результат и уровень / ошибка
+else отмена или тайм-аут
+  UI -> UI : сбросить запрос
+end
+UI -> UI : записать исход в историю
+UI --> U : показать результат
+@enduml

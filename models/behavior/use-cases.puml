@@ -1,0 +1,27 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+actor Пользователь as U
+rectangle VoxPilot {
+  usecase "UC-01\nВыполнить локальную\nкоманду" as Local
+  usecase "UC-02\nПолучить ответ\nна вопрос" as Ask
+  usecase "UC-03\nПросмотреть историю" as Log
+  usecase "UC-04\nИзменить настройки" as Settings
+  usecase "UC-05\nУточнить фразу" as Clarify
+  usecase "UC-06\nРазрешить опасное\nдействие" as Approve
+}
+actor "Службы Linux" as OS
+actor "Языковой API" as API
+U -- Local
+U -- Ask
+U -- Settings
+U -- Log
+U -- Clarify
+U -- Approve
+Local -- OS
+Ask -- API
+Clarify ..> Local : <<extend>>
+Clarify ..> Ask : <<extend>>
+Approve ..> Local : <<extend>>
+@enduml
