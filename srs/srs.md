@@ -38,6 +38,8 @@ VoxPilot — настольное приложение для Linux, котор�
 
 - [Бизнес-требования](../docs/business-requirements.md)
 - [Матрица трассируемости](../docs/traceability.md)
+- [Описание дизайна ПО (SDD)](../sdd/voxpilot-sdd.md)
+- [ADR-0001: локальная обработка речи](../adr/0001-local-speech-processing.md)
 - ISO/IEC/IEEE 29148:2018, инженерия требований
 - ISO/IEC/IEEE 12207, процессы жизненного цикла ПО
 

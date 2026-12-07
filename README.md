@@ -10,6 +10,7 @@
 
 - [бизнес-требования](docs/business-requirements.md);
 - [SRS](srs/srs.md) и [карточки требований](srs/requirements/);
+- [SDD](sdd/voxpilot-sdd.md) и [ADR-0001](adr/0001-local-speech-processing.md);
 - [матрица трассируемости](docs/traceability.md);
 - [SysML-модели](models/) и [HTML-прототипы](prototypes/).
 
