@@ -1,0 +1,5 @@
+/home/ofrode/SDLC/build/CMakeFiles/SinCalculator.dir
+/home/ofrode/SDLC/build/CMakeFiles/edit_cache.dir
+/home/ofrode/SDLC/build/CMakeFiles/rebuild_cache.dir
+/home/ofrode/SDLC/build/CMakeFiles/SinCalculator_autogen_timestamp_deps.dir
+/home/ofrode/SDLC/build/CMakeFiles/SinCalculator_autogen.dir

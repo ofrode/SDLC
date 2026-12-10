@@ -1,27 +1,42 @@
-@startuml
-skinparam monochrome true
-skinparam shadowing false
-start
-repeat
-  :Записать и локально распознать фразу;
-  if (Получен текст?) then (да)
-    :Показать фразу и запросить выбор;
-  else (нет)
-    :Вывести ошибку;
-    stop
-  endif
-repeat while (Пользователь выбрал повтор?) is (да) not (нет)
-if (Подтверждено до срока?) then (да)
-  :Сверить текст с каталогом громкости;
-  if (Есть соответствие?) then (да)
-    :Вызвать службу Linux;
-    :Принять результат или ошибку;
-  else (нет)
-    :Отклонить неизвестную команду;
-  endif
-else (нет)
-  :Отменить действие;
-endif
-:Записать исход и показать результат;
-stop
-@enduml
+@startdot
+digraph Activity {
+  graph [rankdir=TB, bgcolor="white", nodesep=0.25, ranksep=0.30,
+         fontname="DejaVu Sans", fontsize=15, labelloc=t, labeljust=l]
+  node [fontname="DejaVu Sans", fontsize=13, shape=box, style=rounded, margin="0.10,0.07"]
+  edge [fontname="DejaVu Sans", fontsize=12, arrowsize=0.65, arrowhead=vee]
+  subgraph cluster_activity {
+    label="Обработка команды громкости"; style=rounded; margin=15
+    start [shape=circle, label="", style=filled, width=0.16, fixedsize=true]
+    merge [shape=diamond, label="", width=0.26, height=0.34, fixedsize=true]
+    capture [label="Записать и\nраспознать фразу"]
+    heard [shape=diamond, label="", width=0.26, height=0.34, fixedsize=true]
+    review [label="Показать фразу\nи запросить выбор"]
+    choice [shape=diamond, label="", width=0.26, height=0.34, fixedsize=true]
+    again [label="Сбросить\nпрежнюю фразу"]
+    lookup [label="Проверить каталог"]
+    known [shape=diamond, label="", width=0.26, height=0.34, fixedsize=true]
+    change [label="Изменить громкость\nи прочитать уровень"]
+    refused [label="Отклонить команду"]
+    cancel [label="Отменить запрос"]
+    failed [label="Сообщить об ошибке\nзахвата или распознавания"]
+    mergeEnd [shape=diamond, label="", width=0.26, height=0.34, fixedsize=true]
+    finish [label="Записать исход\nи показать результат"]
+    stop [shape=doublecircle, label="", style=filled, width=0.14, fixedsize=true]
+    A1 [shape=circle, label="A", width=0.31, fixedsize=true]
+    A2 [shape=circle, label="A", width=0.31, fixedsize=true]
+    start -> merge; A2 -> merge; merge -> capture; capture -> heard
+    heard -> review [label="[есть текст]"]; heard -> failed [label="[сбой]"]
+    review -> choice
+    choice -> again [label="[повтор]"]; again -> A1
+    choice -> lookup [label="[подтверждено до срока]"]
+    choice -> cancel [label="[отмена или тайм-аут]"]
+    lookup -> known; known -> change [label="[разрешена]"]; known -> refused [label="[неизвестна]"]
+    change -> mergeEnd; refused -> mergeEnd; cancel -> mergeEnd; failed -> mergeEnd
+    mergeEnd -> finish; finish -> stop
+    {rank=same; start; merge; capture; heard}
+    {rank=same; review; choice; again; A1}
+    {rank=same; lookup; known; refused}
+    {rank=same; mergeEnd; finish; stop}
+  }
+}
+@enddot

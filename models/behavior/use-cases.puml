@@ -1,6 +1,10 @@
 @startuml
 left to right direction
-skinparam monochrome true
+skinparam defaultFontName "DejaVu Sans"
+skinparam usecaseBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam ArrowColor black
+skinparam linetype polyline
 skinparam shadowing false
 actor Пользователь as U
 rectangle VoxPilot {
@@ -13,14 +17,14 @@ rectangle VoxPilot {
 }
 actor "Службы Linux" as OS
 actor "Языковой API" as API
-U -- Local
-U -- Ask
-U -- Settings
-U -- Log
-U -- Clarify
-U -- Approve
-Local -- OS
-Ask -- API
+U --> Local
+U --> Ask
+U --> Settings
+U --> Log
+U --> Clarify
+U --> Approve
+Local --> OS
+Ask --> API
 Clarify ..> Local : <<extend>>
 Clarify ..> Ask : <<extend>>
 Approve ..> Local : <<extend>>

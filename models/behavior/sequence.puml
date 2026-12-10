@@ -1,25 +1,46 @@
 @startuml
-skinparam monochrome true
-skinparam shadowing false
+mainframe sd Команда громкости
 hide footbox
-actor Пользователь as U
-boundary "Окно" as UI
-control "SpeechService" as S
-control "Маршрутизатор" as R
-participant "Адаптер Linux" as L
-U -> UI : F8
-UI -> S : захватить и распознать
-S --> UI : «громче», уверенность неизвестна
-UI --> U : показать текущую фразу
-alt подтверждение до срока
-  U -> UI : подтвердить «громче»
-  UI -> R : определить действие
-  R --> UI : увеличить громкость
-  UI -> L : выполнить действие
-  L --> UI : результат и уровень / ошибка
+skinparam shadowing false
+skinparam ParticipantBackgroundColor white
+skinparam SequenceGroupBackgroundColor white
+skinparam SequenceLifeLineBackgroundColor #EEEEEE
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor #AF2828
+skinparam NoteFontColor #AF2828
+participant ":Окно" as UI
+participant ":Распознавание" as Speech
+participant ":Маршрутизатор" as Router
+participant ":Адаптер Linux" as Linux
+[-> UI : F8
+activate UI
+UI ->> Speech : начать захват
+activate Speech
+Speech -->> UI : фраза «громче»
+deactivate Speech
+create participant ":Диалог" as Prompt
+UI -> Prompt : «create» показать фразу
+activate Prompt
+note right of Prompt : Создание диалога
+ref over UI, Prompt : UC-05. Уточнить фразу
+Prompt --> UI : выбор пользователя / тайм-аут
+deactivate Prompt
+UI -> Prompt : закрыть
+destroy Prompt
+alt подтверждено до истечения 15 с
+  UI -> Router : определить действие
+  activate Router
+  Router --> UI : увеличить громкость
+  deactivate Router
+  UI ->> Linux : изменить уровень
+  activate Linux
+  note right of Linux : Период выполнения
+  Linux -->> UI : значение или ошибка
+  deactivate Linux
 else отмена или тайм-аут
   UI -> UI : сбросить запрос
 end
-UI -> UI : записать исход в историю
-UI --> U : показать результат
+UI -> UI : записать исход
+[<-- UI : результат
+deactivate UI
 @enduml

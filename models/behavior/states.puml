@@ -1,28 +1,28 @@
 @startuml
-!pragma layout smetana
-skinparam monochrome true
+mainframe state machine Контроллер VoxPilot
 skinparam shadowing false
-state "Захват" as Capture
-state "Распознавание" as ASR
-state "Уточнение" as Review
-state "Проверка действия" as Check
-state "Разрешение" as Permission
+skinparam stateBackgroundColor white
+skinparam stateBorderColor black
+skinparam ArrowColor black
+hide empty description
+state "Готов" as Idle
+state "Приём и\nраспознавание" as Listen
+state "Уточнение\nфразы" as Review
+state "Проверка\nкоманды" as Check
 state "Выполнение" as Run
-state "Завершена" as Done
-[*] --> Capture : активация
-Capture --> ASR : получено аудио
-Capture --> Done : сбой захвата
-ASR --> Done : ошибка / пустая фраза
-ASR --> Review : текст [сомнение]
-ASR --> Check : текст [уверенно]
-Review --> Capture : повтор / сбросить фразу
-Review --> Check : подтвердить текущий текст
-Review --> Done : отмена / истёк срок
-Check --> Done : запрещено / неизвестно
-Check --> Permission : разрешено [опасно]
-Check --> Run : разрешено [безопасно]
-Permission --> Run : явное разрешение
-Permission --> Done : отмена / истёк срок
-Run --> Done : успех или ошибка
-Done --> [*]
+state "Ожидание\nразрешения" as Permit
+[*] --> Idle
+Idle --> Listen : активация
+Listen --> Idle : ошибка ввода
+Listen --> Review : фраза [есть сомнение]
+Listen --> Check : фраза [уверенно]
+Review --> Listen : повтор / сбросить фразу
+Review --> Idle : отмена или тайм-аут
+Review --> Check : подтвердить текст
+Check --> Idle : отказ каталога
+Check --> Run : проверено [безопасно]
+Check --> Permit : проверено [опасно]
+Permit --> Run : разрешить до срока
+Permit --> Idle : отмена или тайм-аут
+Run --> Idle : результат или ошибка
 @enduml
